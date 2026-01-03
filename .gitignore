@@ -1,0 +1,10 @@
+# Ignore database files
+.db.ocala
+
+# Ignore log files
+*.log
+
+# Ignore temporary files
+*.tmp
+*.swp
+*.bak

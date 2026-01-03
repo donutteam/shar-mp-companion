@@ -1,0 +1,9 @@
+internalName: "SHARMPC"
+title: "SHAR MP Server Companion"
+description: "A companion mod for the SHAR MP Server."
+version: "1.0.0"
+authors:
+  - name: "Donut Team"
+    website: "https://donutteam.com"
+
+entryPoint: "Main.lua"
