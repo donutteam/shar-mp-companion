@@ -1,4 +1,4 @@
-File.RequireOnce("setup/inc/migrations.lua")
+File.RequireOnce("setup/inc/Migrations.lua")
 
 DB.Connect()
 
