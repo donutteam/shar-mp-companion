@@ -17,5 +17,5 @@ Server.AddEventListener("PlayerJoined", function(e)
         return
     end
 
-    player:SendGameChatMessage("Welcome to the Simpsons Hit & Run Multiplayer Server, " .. player.Name .. "!")
+    player:SendGameChatMessage("Welcome to " .. Server.Config.ServerName .. "!")
 end)
