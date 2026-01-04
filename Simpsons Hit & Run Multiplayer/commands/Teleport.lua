@@ -30,6 +30,7 @@ function (player, args, argsN)
             player:SendGameChatMessage(destResult)
             return
         end
+
         destPlayer = destResult
 
         targetPlayer:SetPosition(destPlayer:GetPosition())
@@ -37,34 +38,43 @@ function (player, args, argsN)
         return string.format("Teleported %s to %s.", targetName, destName)
 
     elseif argsN == 3 or argsN == 4 then
-        local x = tonumber(args[argsN - 2])
-        local y = tonumber(args[argsN - 1])
-        local z = tonumber(args[argsN])
-        
-        if x == nil or y == nil or z == nil then
-            player:SendGameChatMessage("Invalid coordinates. Use numbers for x, y, z.")
+        local function teleportLocation(existingPosition, x, y, z)
+            return Engine.Vector3(
+                tonumber(x) or existingPosition.X,
+                tonumber(y) or existingPosition.Y,
+                tonumber(z) or existingPosition.Z
+            )
         end
 
+        -- Self coords teleport
         if argsN == 3 then
-            player:SetPosition(Engine.Vector3(x, y, z))
-            player:SendGameChatMessage(string.format("Teleported to coordinates (%.2f, %.2f, %.2f).", x, y, z))
-        else
-            local targetName = args[1]
-            local targetPlayer = nil
+            local pos = teleportLocation(player:GetPosition(), args[1], args[2], args[3])
             
-            local targetSuccess, targetResult = Server.Players.GetPlayer(targetName)
-
-            if not targetSuccess then
-                player:SendGameChatMessage(targetResult)
-                return
-            end
-
-            targetPlayer = targetResult
-
-            targetPlayer:SetPosition(Engine.Vector3(x, y, z))
-            targetPlayer:SendGameChatMessage(string.format("You have been teleported to coordinates (%.2f, %.2f, %.2f) by %s.", x, y, z, player.Name))
-            player:SendGameChatMessage(string.format("Teleported %s to coordinates (%.2f, %.2f, %.2f).", targetName, x, y, z))
+            player:SetPosition(pos)
+            player:SendGameChatMessage(string.format("Teleported to coordinates (%.2f, %.2f, %.2f).", pos.X, pos.Y, pos.Z))
+            return
         end
 
+        -- Teleport another player to coords
+        local targetName = args[1]
+        local success, result = Server.Players.GetPlayer(targetName)
+
+        if not success then
+            player:SendGameChatMessage(result)
+            return
+        end
+
+        local targetPlayer = result
+        local targetPos = teleportLocation(
+            targetPlayer:GetPosition(),
+            args[2],
+            args[3],
+            args[4]
+        )
+
+        targetPlayer:SetPosition(targetPos)
+
+        targetPlayer:SendGameChatMessage(string.format("You were teleported to (%.2f, %.2f, %.2f) by %s.", targetPos.X, targetPos.Y, targetPos.Z, player.Name))
+        player:SendGameChatMessage(string.format("Teleported %s to (%.2f, %.2f, %.2f).", targetName, targetPos.X, targetPos.Y, targetPos.Z))
     end
 end)
