@@ -29,5 +29,7 @@ function(moderator, args, argsN)
         reason = reason
     })
 
+    DB.Disconnect()
+
     moderator:SendGameChatMessage(string.format("Banned %s for: %s", playerName, reason))
 end)

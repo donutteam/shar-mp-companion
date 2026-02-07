@@ -20,6 +20,8 @@ if checkTable == nil or #checkTable == 0 then
     ]])
 end
 
+DB.Disconnect()
+
 -- Scan all migration files and run them
 local scannedFiles = Directory.Scan("setup/migrations", "*.lua")
 

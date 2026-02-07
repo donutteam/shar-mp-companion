@@ -11,6 +11,8 @@ Server.AddEventListener("PlayerJoined", function(e)
         ip_address = player.IPAddress
     })
 
+    DB.Disconnect()
+
     if bans ~= nil and #bans > 0 then
         local ban = bans[1]
         player:Kick("You are banned from this server. Reason: " .. ban.reason)

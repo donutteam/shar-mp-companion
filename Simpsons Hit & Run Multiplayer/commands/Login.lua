@@ -21,6 +21,7 @@ function(player, args, argN)
 
     if users == nil or #users == 0 then
         player:SendGameChatMessage("No account found with that username.")
+        DB.Disconnect()
         return
     end
 
@@ -29,6 +30,7 @@ function(player, args, argN)
 
     if user.password_hash ~= passwordHash then
         player:SendGameChatMessage("Invalid username or password.")
+        DB.Disconnect()
         return
     end
 
@@ -46,4 +48,6 @@ function(player, args, argN)
     player:SetOperator(user.operator == 1)
 
     player:SendGameChatMessage("Login successful.")
+    
+    DB.Disconnect()
 end)
