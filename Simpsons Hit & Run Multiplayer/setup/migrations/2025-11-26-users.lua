@@ -15,7 +15,7 @@ end)
 
 DonutTeam.Migrations.Perform("2025-11-26-initial-admin-user", function()
     local initialUsername = "admin"
-    local initialPassword = "demo" -- TODO: Make this random
+    local initialPassword = String.Random(9)
 
     local passwordHash = Cryptography.SHA256(initialPassword)
 
