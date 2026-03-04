@@ -6,7 +6,7 @@ function(player, args, argN)
 
     for k, mod in pairs(mods) do
         local modName = mod.Name
-        if string.isEmpty(modName) then
+        if String.IsEmpty(modName) then
             modName = "<Unnamed Mod>"
         end
         
