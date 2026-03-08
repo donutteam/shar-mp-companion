@@ -17,7 +17,7 @@ function (player, args, argsN)
         targetPlayer = result
 
         if argsN == 1 then
-            player:SetPosition(targetPlayer:GetPosition())
+            player:SetPosition(targetPlayer.Position)
             player:SendGameChatMessage(string.format("Teleported to %s.", targetName))
             return
         end
@@ -33,7 +33,7 @@ function (player, args, argsN)
 
         destPlayer = destResult
 
-        targetPlayer:SetPosition(destPlayer:GetPosition())
+        targetPlayer:SetPosition(destPlayer.Position)
         targetPlayer:SendGameChatMessage(string.format("You have been teleported to %s by %s.", destName, player.Name))
         return string.format("Teleported %s to %s.", targetName, destName)
 
@@ -48,7 +48,7 @@ function (player, args, argsN)
 
         -- Self coords teleport
         if argsN == 3 then
-            local pos = teleportLocation(player:GetPosition(), args[1], args[2], args[3])
+            local pos = teleportLocation(player.Position, args[1], args[2], args[3])
             
             player:SetPosition(pos)
             player:SendGameChatMessage(string.format("Teleported to coordinates (%.2f, %.2f, %.2f).", pos.X, pos.Y, pos.Z))
@@ -66,7 +66,7 @@ function (player, args, argsN)
 
         local targetPlayer = result
         local targetPos = teleportLocation(
-            targetPlayer:GetPosition(),
+            targetPlayer.Position,
             args[2],
             args[3],
             args[4]

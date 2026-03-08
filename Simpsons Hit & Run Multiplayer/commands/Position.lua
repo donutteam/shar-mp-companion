@@ -3,7 +3,7 @@ function (player, args, argsN)
     -- If 0 args, show own position
     -- If 1 arg, show Player1's position
     if argsN <= 0 then
-        local pos = player:GetPosition()
+        local pos = player.Position
         if pos == nil then
             player:SendGameChatMessage("Your position is not available.")
             return
@@ -23,7 +23,7 @@ function (player, args, argsN)
     
     local targetPlayer = result
     
-    local pos = targetPlayer:GetPosition()
+    local pos = targetPlayer.Position
     if pos == nil then
         player:SendGameChatMessage(string.format("Position for player %s is not available.", targetName))
         return
