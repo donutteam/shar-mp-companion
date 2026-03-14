@@ -16,6 +16,11 @@ function (player, args, argsN)
 
         targetPlayer = result
 
+        if targetPlayer.Session ~= player.Session then
+            player:SendGameChatMessage("You can only teleport to players in the same session.")
+            return
+        end
+
         if argsN == 1 then
             player:SetPosition(targetPlayer.Position)
             player:SendGameChatMessage(string.format("Teleported to %s.", targetName))
@@ -32,6 +37,11 @@ function (player, args, argsN)
         end
 
         destPlayer = destResult
+
+        if targetPlayer.Session ~= destPlayer.Session then
+            player:SendGameChatMessage("You can only teleport players to others in the same session.")
+            return
+        end
 
         targetPlayer:SetPosition(destPlayer.Position)
         targetPlayer:SendGameChatMessage(string.format("You have been teleported to %s by %s.", destName, player.Name))
@@ -65,6 +75,12 @@ function (player, args, argsN)
         end
 
         local targetPlayer = result
+
+        if targetPlayer.Session ~= player.Session then
+            player:SendGameChatMessage("You can only teleport players in the same session.")
+            return
+        end
+
         local targetPos = teleportLocation(
             targetPlayer.Position,
             args[2],
