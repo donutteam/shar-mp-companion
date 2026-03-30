@@ -1,4 +1,4 @@
-Server.Commands.Register("ban", 1, 2, "/ban <name#discriminator> [reason]",
+Server.Commands.Register("ban", 1, nil, "/ban <name#discriminator> [reason]",
 function(moderator, args, argsN)
     if not moderator.IsOP then
         moderator:SendGameChatMessage("You do not have permission to use this command.")
@@ -6,7 +6,7 @@ function(moderator, args, argsN)
     end
 
     local playerName = args[1]
-    local reason = args[2] or "No reason provided"
+    local reason = table.concat(args, " ", 2) or "No reason provided"
 
     local success, result = Server.Players.GetPlayer(playerName)
     if not success then

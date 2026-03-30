@@ -1,7 +1,7 @@
-Server.Commands.Register("kick", 1, 2, "/kick <name#discriminator> [reason]",
+Server.Commands.Register("kick", 1, nil, "/kick <name#discriminator> [reason]",
 function(moderator, args, argN)
     local playerName = args[1]
-    local reason = args[2] or "No reason provided"
+    local reason = table.concat(args, " ", 2) or "No reason provided"
 
     if not moderator.IsOP then
         moderator:SendGameChatMessage("You do not have permission to use this command.")
