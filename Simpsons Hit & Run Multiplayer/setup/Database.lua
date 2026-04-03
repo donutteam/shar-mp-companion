@@ -24,6 +24,7 @@ DB.Disconnect()
 
 -- Scan all migration files and run them
 local scannedFiles = Directory.Scan("setup/migrations", "*.lua")
+table.sort(scannedFiles)
 
 for i = 1, #scannedFiles do
     File.Require(scannedFiles[i])
