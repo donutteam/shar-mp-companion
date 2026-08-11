@@ -19,13 +19,14 @@ function(moderator, args, argsN)
     DB.Connect()
 
     DB.Execute([[
-        INSERT INTO bans (user_id, ip_address, banned_by, reason)
-        VALUES (@user_id, @ip_address, @banned_by, @reason);
+        INSERT INTO bans (user_id, ip_address, username_discriminator, banned_by, reason)
+        VALUES (@user_id, @ip_address, @username_discriminator, @banned_by, @reason);
     ]],
     {
         user_id = DB.NULL,
         ip_address = result.IPAddress,
-        banned_by = 1, -- TODO: Get moderator ID
+        username_discriminator = result.Name,
+        banned_by = 0, -- TODO: Get moderator ID
         reason = reason
     })
 
